@@ -151,6 +151,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    
+
     /**
      * Méthode imposée par UserInterface, dépréciée depuis Symfony 7.3 et vide ici :
      * on ne stocke aucune donnée sensible temporaire sur l'objet.
