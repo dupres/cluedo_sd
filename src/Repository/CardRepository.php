@@ -6,7 +6,6 @@ use App\Entity\Card;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use App\Dto\CardFilter;
-use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<Card>
@@ -27,10 +26,17 @@ class CardRepository extends ServiceEntityRepository
                 $qb->andWhere('c.name LIKE :name')
                     ->setParameter('name', '%' . $filters->name . '%');
             }
-
             if (!empty($filters->type)) {
                 $qb->andWhere('c.type = :type')
                     ->setParameter('type', $filters->type);
+            }
+            if (!empty($filters->subtitle)){
+                $qb->andWhere('c.subtitle like :subtitle')
+                    ->setParameter('subtitle', '%'.$filters->subtitle."%");
+            }
+            if (!empty($filters->itemTypeId)){
+                $qb->andWhere('c.itemTypeId = :itemTypeId')
+                    ->setParameter('itemTypeId', $filters->itemTypeId);
             }
         }
 
@@ -45,25 +51,6 @@ class CardRepository extends ServiceEntityRepository
             ->orderBy('c.type', 'ASC')
             ->getQuery()
             ->getSingleColumnResult();
-    }
-
-    // public function findByType(string $type): array
-    // {
-    //     return $this->createQueryBuilder('c')
-    //         ->andWhere('c.type = :type')
-    //         ->setParameter('type', $type)
-    //         ->getQuery()
-    //         ->getResult();
-    // }
-    //Existe déjà avec Doctrine : findBy(['type'=>...])
-
-    public function findByItemTypeId(int $itemTypeId): array
-    {
-        return $this->createQueryBuilder('c')
-            ->andWhere('c.item_type_id = :itemTypeId')
-            ->setParameter('itemTypeId', $itemTypeId)
-            ->getQuery()
-            ->getResult();
     }
 
 }

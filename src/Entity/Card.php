@@ -22,10 +22,10 @@ class Card
     private ?CardType $type = null;
 
     #[ORM\Column(length: 180, nullable: true)]
-    private ?string $item_effect = null;
+    private ?string $itemEffect = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $item_type_id = null;
+    private ?int $itemTypeId = null;
 
     #[ORM\Column(length: 50, nullable: true)]
     private ?string $subtitle = null;
@@ -61,24 +61,24 @@ class Card
 
     public function getItemEffect(): ?string
     {
-        return $this->item_effect;
+        return $this->itemEffect;
     }
 
-    public function setItemEffect(?string $item_effect): static
+    public function setItemEffect(?string $itemEffect): static
     {
-        $this->item_effect = $item_effect;
+        $this->itemEffect = $itemEffect;
 
         return $this;
     }
 
     public function getItemTypeId(): ?int
     {
-        return $this->item_type_id;
+        return $this->itemTypeId;
     }
 
-    public function setItemTypeId(?int $item_type_id): static
+    public function setItemTypeId(?int $itemTypeId): static
     {
-        $this->item_type_id = $item_type_id;
+        $this->itemTypeId = $itemTypeId;
 
         return $this;
     }
