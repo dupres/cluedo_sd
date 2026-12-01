@@ -18,7 +18,7 @@ class Card
     #[ORM\Column(length: 50)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 50, enumType: CardType::class)]
     private ?CardType $type = null;
 
     #[ORM\Column(length: 180, nullable: true)]
@@ -47,7 +47,7 @@ class Card
         return $this;
     }
 
-    public function getType(): ?cardType
+    public function getType(): ?CardType
     {
         return $this->type;
     }
