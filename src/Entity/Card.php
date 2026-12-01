@@ -47,12 +47,12 @@ class Card
         return $this;
     }
 
-    public function getType(): ?string
+    public function getType(): ?cardType
     {
         return $this->type;
     }
 
-    public function setType(string $type): static
+    public function setType(CardType $type): static
     {
         $this->type = $type;
 
