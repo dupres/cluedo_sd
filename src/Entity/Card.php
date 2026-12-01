@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Repository\CardRepository;
 use Doctrine\ORM\Mapping as ORM;
+use App\Enum\CardType;
+
 
 #[ORM\Entity(repositoryClass: CardRepository::class)]
 class Card
@@ -17,7 +19,7 @@ class Card
     private ?string $name = null;
 
     #[ORM\Column(length: 50)]
-    private ?string $type = null;
+    private ?CardType $type = null;
 
     #[ORM\Column(length: 180, nullable: true)]
     private ?string $item_effect = null;
