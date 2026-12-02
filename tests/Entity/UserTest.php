@@ -34,4 +34,11 @@ final class UserTest extends TestCase
 
         $this->assertSame(['ROLE_USER'], $user->getRoles());
     }
+
+    public function testBaseLanguageIsFrench(): void
+    {
+        $user = new User();
+
+        $this->assertSame('fr', $user->getLanguage());
+    }
 }
