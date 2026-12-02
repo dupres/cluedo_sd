@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Repository\CardRepository;
 use Doctrine\ORM\Mapping as ORM;
 use App\Enum\CardType;
+use App\Enum\ItemType;
+use Symfony\Component\Validator\Constraints\Length;
 
 #[ORM\Entity(repositoryClass: CardRepository::class)]
 class Card
@@ -23,8 +25,8 @@ class Card
     #[ORM\Column(length: 180, nullable: true)]
     private ?string $itemEffect = null;
 
-    #[ORM\Column(nullable: true)]
-    private ?int $itemTypeId = null;
+    #[ORM\Column(length: 50, nullable: true, enumType: ItemType::class)]
+    private ?ItemType $itemType = null;
 
     #[ORM\Column(length: 50, nullable: true)]
     private ?string $subtitle = null;
@@ -70,14 +72,14 @@ class Card
         return $this;
     }
 
-    public function getItemTypeId(): ?int
+    public function getItemType(): ?ItemType
     {
-        return $this->itemTypeId;
+        return $this->itemType;
     }
 
-    public function setItemTypeId(?int $itemTypeId): static
+    public function setItemType(?ItemType $itemType): static
     {
-        $this->itemTypeId = $itemTypeId;
+        $this->itemType = $itemType;
 
         return $this;
     }

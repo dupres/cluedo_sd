@@ -5,6 +5,7 @@ namespace App\Tests\Controller\Api;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use App\DataFixtures\CardFixtures;
 use App\Repository\CardRepository;
+use App\Enum\ItemType;
 
 class CardsControllerTest extends WebTestCase
 {
@@ -128,17 +129,6 @@ class CardsControllerTest extends WebTestCase
             }
         }
         
-        public function testCardsListWithInvalidItemTypeReturnsEmptyResults(): void
-        {
-            $client = static::createClient();
-            $client->request('GET', '/api/cards?itemTypeId=999');
-
-            $responseData = json_decode($client->getResponse()->getContent(), true);
-            $this->assertResponseIsSuccessful();
-            $this->assertIsArray($responseData);
-            $this->assertEmpty($responseData);
-        }
-
         public function testCardsListFilteredBySubtitleReturnsFilteredResults(): void
         {
             $client = static::createClient();
@@ -154,10 +144,9 @@ class CardsControllerTest extends WebTestCase
             }
         }
 
-        public function testCardsListFilteredByItemTypeIdReturnsFilteredResults():void
-        {
+        public function testCardsListFilteredByItemTypeReturnsFilteredResults(): void{
             $client = static::createClient();
-            $client->request('GET','/api/cards?itemTypeId=3');
+            $client->request('GET','/api/cards?itemType=tool');
 
             $responseData = json_decode($client->getResponse()->getContent(), true);
             $this->assertResponseIsSuccessful();
@@ -165,16 +154,32 @@ class CardsControllerTest extends WebTestCase
             $this->assertNotEmpty($responseData);
 
             foreach($responseData as $card){
-                $this->assertEquals($card['itemTypeId'], 3);
+                $this->assertSame(ItemType::Tool->value, $card["itemType"]);
             }
         }
 
-        public function testCardsListFilteredByInvalidValueReturnsBadRequest():void
+        public function testCardsListFilteredByItemTypeReturnsEmptyResults():void
         {
             $client = static::createClient();
-            $client->request('GET','/api/cards?itemTypeId=InvalidParameter');
+            $client->request('GET','/api/cards?itemType=InvalidItemType');
 
-            $this->assertResponseStatusCodeSame(400);
+            $responseData = json_decode($client->getResponse()->getContent(), true);
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertEmpty($responseData);
+        }
+
+        public function testCardsListFilteredByItemTypeReturnsAllCardsOnEmptyValue():void
+        {
+            $client = static::createClient();
+            $client->request('GET','/api/cards?itemType=');
+
+            $responseData = json_decode($client->getResponse()->getContent(), true);
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+
+            $this->assertSame(count(CardFixtures::CARD_DATA), count($responseData));
         }
 
         
@@ -217,7 +222,7 @@ class CardsControllerTest extends WebTestCase
             $this->assertSame($card->getName(), $requestCardData['name']);
             $this->assertSame($card->getType()->value, $requestCardData['type']);
             $this->assertSame($card->getItemEffect(), $requestCardData['itemEffect']);
-            $this->assertSame($card->getItemTypeId(), $requestCardData['itemTypeId']);
+            $this->assertSame($card->getItemType()?->value, $requestCardData['itemType']);
             $this->assertSame($card->getSubtitle(), $requestCardData['subtitle']);
         }
 
@@ -239,7 +244,7 @@ class CardsControllerTest extends WebTestCase
             $this->assertSame($card->getName(), $requestCardData['name']);
             $this->assertSame($card->getType()->value, $requestCardData['type']);
             $this->assertSame($card->getItemEffect(), $requestCardData['itemEffect']);
-            $this->assertSame($card->getItemTypeId(), $requestCardData['itemTypeId']);
+            $this->assertSame($card->getItemType()?->value, $requestCardData['itemType']);
             $this->assertSame($card->getSubtitle(), $requestCardData['subtitle']);
         }
 

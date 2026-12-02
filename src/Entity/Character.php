@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\CharacterRepository;
 use Doctrine\ORM\Mapping as ORM;
+use App\Enum\ItemType;
 
 #[ORM\Entity(repositoryClass: CharacterRepository::class)]
 class Character
@@ -16,8 +17,8 @@ class Character
     #[ORM\Column(length: 100)]
     private ?string $name = null;
 
-    #[ORM\Column]
-    private ?int $favorite_item_type_id = null;
+    #[ORM\Column(length: 50, nullable: true, enumType: ItemType::class)]
+    private ?ItemType $favoriteItemType = null;
 
     public function getId(): ?int
     {
@@ -36,14 +37,14 @@ class Character
         return $this;
     }
 
-    public function getFavoriteItemType(): ?int
+    public function getFavoriteItemType(): ?ItemType
     {
-        return $this->favorite_item_type_id;
+        return $this->favoriteItemType;
     }
 
-    public function setFavoriteItemType(int $favorite_item_type_id): static
+    public function setFavoriteItemType(ItemType $favoriteItemType): static
     {
-        $this->favorite_item_type_id = $favorite_item_type_id;
+        $this->favoriteItemType = $favoriteItemType;
 
         return $this;
     }

@@ -6,6 +6,7 @@ use App\Entity\Card;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use App\Dto\CardFilter;
+use App\Enum\ItemType;
 
 /**
  * @extends ServiceEntityRepository<Card>
@@ -34,9 +35,9 @@ class CardRepository extends ServiceEntityRepository
                 $qb->andWhere('c.subtitle like :subtitle')
                     ->setParameter('subtitle', '%'.$filters->subtitle."%");
             }
-            if (!empty($filters->itemTypeId)){
-                $qb->andWhere('c.itemTypeId = :itemTypeId')
-                    ->setParameter('itemTypeId', $filters->itemTypeId);
+            if (!empty($filters->itemType)){
+                $qb->andWhere('c.itemType = :itemType')
+                    ->setParameter('itemType', $filters->itemType);
             }
         }
 
