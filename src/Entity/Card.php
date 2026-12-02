@@ -6,7 +6,6 @@ use App\Repository\CardRepository;
 use Doctrine\ORM\Mapping as ORM;
 use App\Enum\CardType;
 
-
 #[ORM\Entity(repositoryClass: CardRepository::class)]
 class Card
 {
@@ -93,5 +92,9 @@ class Card
         $this->subtitle = $subtitle;
 
         return $this;
+    }
+
+    public function isClue():bool{
+        return in_array($this->getType(), [CardType::Monster, CardType::Place, CardType::Suspect], true);
     }
 }
