@@ -10,6 +10,9 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Request;
 use App\Dto\CardFilter;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
+use App\Enum\CardType;
+use App\Enum\ItemType;
+use PHPUnit\Util\Json;
 
 #[Route('/api/cards', name:'api_cards_', format: 'json')]
 class CardsController extends AbstractController
@@ -29,6 +32,18 @@ class CardsController extends AbstractController
             return $this->json(['error' => 'Card not found'], 404);
         }
         return $this->json($card);
+    }
+
+    #[Route('/types', name:'types', methods: ['GET'])]
+    public function types(): JsonResponse
+    {
+        return $this->json(CardType::cases());
+    }
+
+    #[Route('/item-types', name:'itemtypes', methods: ['GET'])]
+    public function itemtypes(): JsonResponse
+    {
+        return $this->json(ItemType::cases());
     }
 
 }
