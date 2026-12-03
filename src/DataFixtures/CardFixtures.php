@@ -32,9 +32,6 @@ class CardFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        // $itemTypes :  1 piège, 2 nourriture, 3 outil
-        
-
         foreach (self::CARD_DATA as $data) {
             $card = new Card();
             $card->setName($data['name']);
@@ -45,7 +42,6 @@ class CardFixtures extends Fixture
 
             $manager->persist($card);
         }
-
         $manager->flush();
     }
 }

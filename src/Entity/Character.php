@@ -7,6 +7,7 @@ use Doctrine\ORM\Mapping as ORM;
 use App\Enum\ItemType;
 
 #[ORM\Entity(repositoryClass: CharacterRepository::class)]
+#[ORM\Table(name:'`character`')]
 class Character
 {
     #[ORM\Id]

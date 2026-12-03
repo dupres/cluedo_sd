@@ -5,6 +5,8 @@ namespace App\Repository;
 use App\Entity\Character;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use App\Dto\CharacterFilter;
+use App\Enum\ItemType;
 
 /**
  * @extends ServiceEntityRepository<Character>
@@ -16,28 +18,20 @@ class CharacterRepository extends ServiceEntityRepository
         parent::__construct($registry, Character::class);
     }
 
-//    /**
-//     * @return Character[] Returns an array of Character objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('c')
-//            ->andWhere('c.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('c.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    public function findByFilters(?CharacterFilter $filters = null): array
+    {
+        $qb = $this->createQueryBuilder('c');
 
-//    public function findOneBySomeField($value): ?Character
-//    {
-//        return $this->createQueryBuilder('c')
-//            ->andWhere('c.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        if (!empty($filters)){
+            if (!empty($filters->name))
+                $qb->andWhere('c.name Like :name')
+                    ->setParameter('name','%'.$filters->name.'%');
+            if (!empty($filters->favoriteItemType))
+                $qb->andWhere('c.favoriteItemType = :favoriteItemType')
+                    ->setParameter('favoriteItemType', $filters->favoriteItemType);
+        }
+        $qb->orderBy('c.id', 'ASC');
+        return $qb->getQuery()->getResult();
+    }
+
 }

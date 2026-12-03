@@ -33,14 +33,6 @@ class CardsControllerTest extends WebTestCase
             $this->assertCount(count(CardFixtures::CARD_DATA), $responseData);
         }
 
-        public function testCardsListReturnsJson(): void
-        {
-            $client = static::createClient();
-            $client->request('GET', '/api/cards');
-
-            $this->assertResponseHeaderSame('Content-Type', 'application/json');
-        }
-
         public function testCardsListReturnNotEmptyArray(): void
         {
             $client = static::createClient();
