@@ -14,13 +14,13 @@ class Collects
     private ?int $id = null;
 
     #[ORM\Column]
-    private ?int $participation_id = null;
+    private ?int $participationId = null;
 
     #[ORM\Column]
-    private ?int $card_id = null;
+    private ?int $cardId = null;
 
     #[ORM\Column]
-    private ?int $acquisition_round = null;
+    private ?int $acquisitionRound = null;
 
     public function getId(): ?int
     {
@@ -29,36 +29,36 @@ class Collects
 
     public function getParticipationId(): ?int
     {
-        return $this->participation_id;
+        return $this->participationId;
     }
 
-    public function setParticipationId(int $participation_id): static
+    public function setParticipationId(int $participationId): static
     {
-        $this->participation_id = $participation_id;
+        $this->participationId = $participationId;
 
         return $this;
     }
 
     public function getCardId(): ?int
     {
-        return $this->card_id;
+        return $this->cardId;
     }
 
-    public function setCardId(int $card_id): static
+    public function setCardId(int $cardId): static
     {
-        $this->card_id = $card_id;
+        $this->cardId = $cardId;
 
         return $this;
     }
 
     public function getAcquisitionRound(): ?int
     {
-        return $this->acquisition_round;
+        return $this->acquisitionRound;
     }
 
-    public function setAcquisitionRound(int $acquisition_round): static
+    public function setAcquisitionRound(int $acquisitionRound): static
     {
-        $this->acquisition_round = $acquisition_round;
+        $this->acquisitionRound = $acquisitionRound;
 
         return $this;
     }

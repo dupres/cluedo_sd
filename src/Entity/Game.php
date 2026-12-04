@@ -14,19 +14,19 @@ class Game
     private ?int $id = null;
 
     #[ORM\Column]
-    private ?\DateTime $created_at = null;
+    private ?\DateTime $createdAt = null;
 
     #[ORM\Column(length: 50, nullable: true)]
     private ?string $status = null;
 
     #[ORM\Column]
-    private ?int $players_count = null;
+    private ?int $playersCount = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $started_at = null;
+    private ?\DateTimeImmutable $startedAt = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $ended_at = null;
+    private ?\DateTimeImmutable $endedAt = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $rounds = null;
@@ -38,12 +38,12 @@ class Game
 
     public function getCreatedAt(): ?\DateTime
     {
-        return $this->created_at;
+        return $this->createdAt;
     }
 
-    public function setCreatedAt(\DateTime $created_at): static
+    public function setCreatedAt(\DateTime $createdAt): static
     {
-        $this->created_at = $created_at;
+        $this->createdAt = $createdAt;
 
         return $this;
     }
@@ -62,36 +62,36 @@ class Game
 
     public function getPlayersCount(): ?int
     {
-        return $this->players_count;
+        return $this->playersCount;
     }
 
-    public function setPlayersCount(int $players_count): static
+    public function setPlayersCount(int $playersCount): static
     {
-        $this->players_count = $players_count;
+        $this->playersCount = $playersCount;
 
         return $this;
     }
 
     public function getStartedAt(): ?\DateTimeImmutable
     {
-        return $this->started_at;
+        return $this->startedAt;
     }
 
-    public function setStartedAt(?\DateTimeImmutable $started_at): static
+    public function setStartedAt(?\DateTimeImmutable $startedAt): static
     {
-        $this->started_at = $started_at;
+        $this->startedAt = $startedAt;
 
         return $this;
     }
 
     public function getEndedAt(): ?\DateTimeImmutable
     {
-        return $this->ended_at;
+        return $this->endedAt;
     }
 
-    public function setEndedAt(?\DateTimeImmutable $ended_at): static
+    public function setEndedAt(?\DateTimeImmutable $endedAt): static
     {
-        $this->ended_at = $ended_at;
+        $this->endedAt = $endedAt;
 
         return $this;
     }

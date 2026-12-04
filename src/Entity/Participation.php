@@ -14,43 +14,43 @@ class Participation
     private ?int $id = null;
 
     #[ORM\Column]
-    private ?bool $is_bot = null;
+    private ?bool $isBot = null;
 
     #[ORM\Column]
-    private ?int $play_order = null;
+    private ?int $playOrder = null;
 
     #[ORM\Column]
-    private ?bool $has_won = null;
+    private ?bool $hasWon = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $eliminated_round = null;
+    private ?int $eliminatedRound = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $cards_acquired = null;
+    private ?int $cardsAcquired = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $hypotheses_count = null;
+    private ?int $hypothesesCount = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $cards_shown = null;
+    private ?int $cardsShown = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $cards_viewed = null;
+    private ?int $cardsViewed = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $distance_walked = null;
+    private ?int $distanceWalked = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $destinations_reached = null;
+    private ?int $destinationsReached = null;
 
     #[ORM\Column]
-    private ?int $user_id = null;
+    private ?int $userId = null;
 
     #[ORM\Column]
-    private ?int $game_id = null;
+    private ?int $gameId = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $character_id = null;
+    private ?int $characterId = null;
 
     public function getId(): ?int
     {
@@ -59,156 +59,156 @@ class Participation
 
     public function isBot(): ?bool
     {
-        return $this->is_bot;
+        return $this->isBot;
     }
 
-    public function setIsBot(bool $is_bot): static
+    public function setIsBot(bool $isBot): static
     {
-        $this->is_bot = $is_bot;
+        $this->isBot = $isBot;
 
         return $this;
     }
 
     public function getPlayOrder(): ?int
     {
-        return $this->play_order;
+        return $this->playOrder;
     }
 
-    public function setPlayOrder(int $play_order): static
+    public function setPlayOrder(int $playOrder): static
     {
-        $this->play_order = $play_order;
+        $this->playOrder = $playOrder;
 
         return $this;
     }
 
     public function hasWon(): ?bool
     {
-        return $this->has_won;
+        return $this->hasWon;
     }
 
-    public function setHasWon(bool $has_won): static
+    public function setHasWon(bool $hasWon): static
     {
-        $this->has_won = $has_won;
+        $this->hasWon = $hasWon;
 
         return $this;
     }
 
     public function getEliminatedRound(): ?int
     {
-        return $this->eliminated_round;
+        return $this->eliminatedRound;
     }
 
-    public function setEliminatedRound(?int $eliminated_round): static
+    public function setEliminatedRound(?int $eliminatedRound): static
     {
-        $this->eliminated_round = $eliminated_round;
+        $this->eliminatedRound = $eliminatedRound;
 
         return $this;
     }
 
     public function getCardsAcquired(): ?int
     {
-        return $this->cards_acquired;
+        return $this->cardsAcquired;
     }
 
-    public function setCardsAcquired(?int $cards_acquired): static
+    public function setCardsAcquired(?int $cardsAcquired): static
     {
-        $this->cards_acquired = $cards_acquired;
+        $this->cardsAcquired = $cardsAcquired;
 
         return $this;
     }
 
     public function getHypothesesCount(): ?int
     {
-        return $this->hypotheses_count;
+        return $this->hypothesesCount;
     }
 
-    public function setHypothesesCount(?int $hypotheses_count): static
+    public function setHypothesesCount(?int $hypothesesCount): static
     {
-        $this->hypotheses_count = $hypotheses_count;
+        $this->hypothesesCount = $hypothesesCount;
 
         return $this;
     }
 
     public function getCardsShown(): ?int
     {
-        return $this->cards_shown;
+        return $this->cardsShown;
     }
 
-    public function setCardsShown(?int $cards_shown): static
+    public function setCardsShown(?int $cardsShown): static
     {
-        $this->cards_shown = $cards_shown;
+        $this->cardsShown = $cardsShown;
 
         return $this;
     }
 
     public function getCardsViewed(): ?int
     {
-        return $this->cards_viewed;
+        return $this->cardsViewed;
     }
 
-    public function setCardsViewed(?int $cards_viewed): static
+    public function setCardsViewed(?int $cardsViewed): static
     {
-        $this->cards_viewed = $cards_viewed;
+        $this->cardsViewed = $cardsViewed;
 
         return $this;
     }
 
     public function getDistanceWalked(): ?int
     {
-        return $this->distance_walked;
+        return $this->distanceWalked;
     }
 
-    public function setDistanceWalked(?int $distance_walked): static
+    public function setDistanceWalked(?int $distanceWalked): static
     {
-        $this->distance_walked = $distance_walked;
+        $this->distanceWalked = $distanceWalked;
 
         return $this;
     }
 
     public function getDestinationsReached(): ?int
     {
-        return $this->destinations_reached;
+        return $this->destinationsReached;
     }
 
-    public function setDestinationsReached(?int $destinations_reached): static
+    public function setDestinationsReached(?int $destinationsReached): static
     {
-        $this->destinations_reached = $destinations_reached;
+        $this->destinationsReached = $destinationsReached;
 
         return $this;
     }
 
     public function getUserId(): ?int
     {
-        return $this->user_id;
+        return $this->userId;
     }
 
-    public function setUserId(int $user_id): static
+    public function setUserId(int $userId): static
     {
-        $this->user_id = $user_id;
+        $this->userId = $userId;
 
         return $this;
     }
 
     public function getGameId(): ?int
     {
-        return $this->game_id;
+        return $this->gameId;
     }
 
-    public function setGameId(int $game_id): static
+    public function setGameId(int $gameId): static
     {
-        $this->game_id = $game_id;
+        $this->gameId = $gameId;
 
         return $this;
     }
 
     public function getCharacterId(): ?int
     {
-        return $this->character_id;
+        return $this->characterId;
     }
 
-    public function setCharacterId(?int $character_id): static
+    public function setCharacterId(?int $characterId): static
     {
-        $this->character_id = $character_id;
+        $this->characterId = $characterId;
 
         return $this;
     }
