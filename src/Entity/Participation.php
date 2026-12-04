@@ -43,14 +43,17 @@ class Participation
     #[ORM\Column(nullable: true)]
     private ?int $destinationsReached = null;
 
-    #[ORM\Column]
-    private ?int $userId = null;
+    #[ORM\ManyToOne(inversedBy: 'participations')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $user = null;
 
-    #[ORM\Column]
-    private ?int $gameId = null;
+    #[ORM\ManyToOne(inversedBy: 'participations')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Game $game = null;
 
-    #[ORM\Column(nullable: true)]
-    private ?int $characterId = null;
+    #[ORM\ManyToOne(inversedBy: 'participations')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Character $userCharacter = null;
 
     public function getId(): ?int
     {
@@ -177,38 +180,38 @@ class Participation
         return $this;
     }
 
-    public function getUserId(): ?int
+    public function getUser(): ?User
     {
-        return $this->userId;
+        return $this->user;
     }
 
-    public function setUserId(int $userId): static
+    public function setUser(?User $user): static
     {
-        $this->userId = $userId;
+        $this->user = $user;
 
         return $this;
     }
 
-    public function getGameId(): ?int
+    public function getGame(): ?Game
     {
-        return $this->gameId;
+        return $this->game;
     }
 
-    public function setGameId(int $gameId): static
+    public function setGame(?Game $game): static
     {
-        $this->gameId = $gameId;
+        $this->game = $game;
 
         return $this;
     }
 
-    public function getCharacterId(): ?int
+    public function getUserCharacter(): ?Character
     {
-        return $this->characterId;
+        return $this->userCharacter;
     }
 
-    public function setCharacterId(?int $characterId): static
+    public function setUserCharacter(?Character $userCharacter): static
     {
-        $this->characterId = $characterId;
+        $this->userCharacter = $userCharacter;
 
         return $this;
     }
