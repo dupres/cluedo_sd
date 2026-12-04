@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ParticipationRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ParticipationRepository::class)]
@@ -54,6 +56,17 @@ class Participation
     #[ORM\ManyToOne(inversedBy: 'participations')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Character $userCharacter = null;
+
+    /**
+     * @var Collection<int, Collects>
+     */
+    #[ORM\OneToMany(targetEntity: Collects::class, mappedBy: 'participation', orphanRemoval: true)]
+    private Collection $collects;
+
+    public function __construct()
+    {
+        $this->collects = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -212,6 +225,36 @@ class Participation
     public function setUserCharacter(?Character $userCharacter): static
     {
         $this->userCharacter = $userCharacter;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Collects>
+     */
+    public function getCollects(): Collection
+    {
+        return $this->collects;
+    }
+
+    public function addCollect(Collects $collect): static
+    {
+        if (!$this->collects->contains($collect)) {
+            $this->collects->add($collect);
+            $collect->setParticipation($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCollect(Collects $collect): static
+    {
+        if ($this->collects->removeElement($collect)) {
+            // set the owning side to null (unless already changed)
+            if ($collect->getParticipation() === $this) {
+                $collect->setParticipation(null);
+            }
+        }
 
         return $this;
     }

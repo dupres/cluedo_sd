@@ -14,41 +14,19 @@ class Collects
     private ?int $id = null;
 
     #[ORM\Column]
-    private ?int $participationId = null;
-
-    #[ORM\Column]
-    private ?int $cardId = null;
-
-    #[ORM\Column]
     private ?int $acquisitionRound = null;
+
+    #[ORM\ManyToOne(inversedBy: 'collects')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Participation $participation = null;
+
+    #[ORM\ManyToOne(inversedBy: 'collects')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Card $card = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getParticipationId(): ?int
-    {
-        return $this->participationId;
-    }
-
-    public function setParticipationId(int $participationId): static
-    {
-        $this->participationId = $participationId;
-
-        return $this;
-    }
-
-    public function getCardId(): ?int
-    {
-        return $this->cardId;
-    }
-
-    public function setCardId(int $cardId): static
-    {
-        $this->cardId = $cardId;
-
-        return $this;
     }
 
     public function getAcquisitionRound(): ?int
@@ -59,6 +37,30 @@ class Collects
     public function setAcquisitionRound(int $acquisitionRound): static
     {
         $this->acquisitionRound = $acquisitionRound;
+
+        return $this;
+    }
+
+    public function getParticipation(): ?Participation
+    {
+        return $this->participation;
+    }
+
+    public function setParticipation(?Participation $participation): static
+    {
+        $this->participation = $participation;
+
+        return $this;
+    }
+
+    public function getCard(): ?Card
+    {
+        return $this->card;
+    }
+
+    public function setCard(?Card $card): static
+    {
+        $this->card = $card;
 
         return $this;
     }

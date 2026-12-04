@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\CardRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use App\Enum\CardType;
 use App\Enum\ItemType;
@@ -30,6 +32,17 @@ class Card
 
     #[ORM\Column(length: 50, nullable: true)]
     private ?string $subtitle = null;
+
+    /**
+     * @var Collection<int, Collects>
+     */
+    #[ORM\OneToMany(targetEntity: Collects::class, mappedBy: 'card')]
+    private Collection $collects;
+
+    public function __construct()
+    {
+        $this->collects = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -98,5 +111,35 @@ class Card
 
     public function isClue():bool{
         return in_array($this->getType(), [CardType::Monster, CardType::Place, CardType::Suspect], true);
+    }
+
+    /**
+     * @return Collection<int, Collects>
+     */
+    public function getCollects(): Collection
+    {
+        return $this->collects;
+    }
+
+    public function addCollect(Collects $collect): static
+    {
+        if (!$this->collects->contains($collect)) {
+            $this->collects->add($collect);
+            $collect->setCard($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCollect(Collects $collect): static
+    {
+        if ($this->collects->removeElement($collect)) {
+            // set the owning side to null (unless already changed)
+            if ($collect->getCard() === $this) {
+                $collect->setCard(null);
+            }
+        }
+
+        return $this;
     }
 }
