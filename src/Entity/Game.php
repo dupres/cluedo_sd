@@ -3,9 +3,13 @@
 namespace App\Entity;
 
 use App\Repository\GameRepository;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Exception;
+use LogicException;
+use App\Enum\GameStatus;
 
 #[ORM\Entity(repositoryClass: GameRepository::class)]
 class Game
@@ -16,19 +20,19 @@ class Game
     private ?int $id = null;
 
     #[ORM\Column]
-    private ?\DateTime $createdAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
-    #[ORM\Column(length: 50, nullable: true)]
-    private ?string $status = null;
+    #[ORM\Column(length: 50, enumType: GameStatus::class)]
+    private ?GameStatus $status = null;
 
     #[ORM\Column]
     private ?int $playersCount = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $startedAt = null;
+    private ?DateTimeImmutable $startedAt = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $endedAt = null;
+    private ?DateTimeImmutable $endedAt = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $rounds = null;
@@ -42,6 +46,8 @@ class Game
     public function __construct()
     {
         $this->participations = new ArrayCollection();
+        $this->status = GameStatus::Created;
+        $this->createdAt = new DateTimeImmutable("now");
     }
 
     public function getId(): ?int
@@ -49,28 +55,14 @@ class Game
         return $this->id;
     }
 
-    public function getCreatedAt(): ?\DateTime
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
-    public function setCreatedAt(\DateTime $createdAt): static
-    {
-        $this->createdAt = $createdAt;
-
-        return $this;
-    }
-
-    public function getStatus(): ?string
+    public function getStatus(): ?GameStatus
     {
         return $this->status;
-    }
-
-    public function setStatus(?string $status): static
-    {
-        $this->status = $status;
-
-        return $this;
     }
 
     public function getPlayersCount(): ?int
@@ -85,28 +77,38 @@ class Game
         return $this;
     }
 
-    public function getStartedAt(): ?\DateTimeImmutable
+    public function start(): void
+    {
+        if ($this->getEndedAt() !== null)
+            throw new LogicException("Unabled to start game : game was already ended");
+        if ($this->getStartedAt() !== null)
+            throw new LogicException("Unable to start game : game was already started");
+
+        $this->status = GameStatus::Started;
+        $this->rounds = 0;
+        $this->startedAt = new DateTimeImmutable("now");
+    }
+
+    public function getStartedAt(): ?DateTimeImmutable
     {
         return $this->startedAt;
     }
 
-    public function setStartedAt(?\DateTimeImmutable $startedAt): static
+    public function end(): void
     {
-        $this->startedAt = $startedAt;
+        if ($this->getStartedAt() === null)
+            throw new LogicException("Unable to end game : game not started");
 
-        return $this;
+        if ($this->getEndedAt() !== null)
+            throw new LogicException("Unable to end game : game already ended");
+        
+        $this->status = GameStatus::Ended;
+        $this->endedAt = new DateTimeImmutable("now");
     }
 
-    public function getEndedAt(): ?\DateTimeImmutable
+    public function getEndedAt(): ?DateTimeImmutable
     {
         return $this->endedAt;
-    }
-
-    public function setEndedAt(?\DateTimeImmutable $endedAt): static
-    {
-        $this->endedAt = $endedAt;
-
-        return $this;
     }
 
     public function getRounds(): ?int
@@ -119,6 +121,11 @@ class Game
         $this->rounds = $rounds;
 
         return $this;
+    }
+
+    public function isFinished(): bool
+    {
+        return $this->getStatus() === GameStatus::Ended;
     }
 
     /**
