@@ -10,6 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Exception;
 use LogicException;
 use App\Enum\GameStatus;
+use Symfony\Component\Clock\Clock;
 
 #[ORM\Entity(repositoryClass: GameRepository::class)]
 class Game
@@ -47,7 +48,7 @@ class Game
     {
         $this->participations = new ArrayCollection();
         $this->status = GameStatus::Created;
-        $this->createdAt = new DateTimeImmutable("now");
+        $this->createdAt = Clock::get()->now();
     }
 
     public function getId(): ?int
@@ -86,7 +87,7 @@ class Game
 
         $this->status = GameStatus::Started;
         $this->rounds = 0;
-        $this->startedAt = new DateTimeImmutable("now");
+        $this->startedAt = Clock::get()->now();
     }
 
     public function getStartedAt(): ?DateTimeImmutable
@@ -103,7 +104,7 @@ class Game
             throw new LogicException("Unable to end game : game already ended");
         
         $this->status = GameStatus::Ended;
-        $this->endedAt = new DateTimeImmutable("now");
+        $this->endedAt = Clock::get()->now();
     }
 
     public function getEndedAt(): ?DateTimeImmutable
