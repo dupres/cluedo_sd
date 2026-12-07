@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Dto;
-use App\Enum\ItemType;
 
 class CardFilter
 {

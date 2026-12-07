@@ -1,0 +1,348 @@
+<?php
+
+namespace App\tests\Controller\Api;
+
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\DataFixtures\GameFixtures;
+use App\Entity\Game;
+use App\Repository\GameRepository;
+use App\Enum\GameStatus;
+use Override;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use PHPUnit\Framework\Attributes\DataProvider;
+
+class GamesControllerTest extends WebTestCase
+{
+    private KernelBrowser $client;
+    #[Override]
+    public function setUp(): void
+    {
+        $this->client = static::createClient();
+    }
+
+    // =========================================
+    // Test /api/games endpoint
+    // =========================================
+
+        public function testGamesListReturnsSuccess(): void
+        {
+            $this->client->request('GET', '/api/games');
+            $this->assertResponseIsSuccessful();
+            $this->assertResponseHeaderSame('Content-Type', 'application/json');
+        }
+
+        public function testGamesListReturnsAllGamesWithExpectedShapes(): void
+        {
+            $this->client->request('GET','/api/games');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            $this->assertCount(count(GameFixtures::LIST), $responseData);
+
+            $allowedGameStatus = [];
+            foreach(GameStatus::cases() as $status){
+                $allowedGameStatus[] = $status->value;
+            }
+            $expectedColumns = ['id', 'participations','playersCount','rounds','status','createdAt','startedAt','endedAt','finished'];
+            foreach($responseData as $data){
+                $this->assertEqualsCanonicalizing($expectedColumns, array_keys($data));
+                $this->assertContains($data['status'], $allowedGameStatus);
+
+                $this->assertIsInt($data['id']);
+                $this->assertIsArray($data['participations']);
+                $this->assertIsInt($data['playersCount']);
+                $this->assertIsString($data['status']);
+                $this->assertIsString($data['createdAt']);
+                if ($data['startedAt']!==null)
+                    $this->assertIsString($data['startedAt']);
+                if ($data['endedAt']!==null)
+                    $this->assertIsString($data['endedAt']);
+                $this->assertIsBool($data['finished']);
+                if ($data['rounds']!==null)
+                    $this->assertIsInt($data['rounds']);
+            }
+        }
+        
+        public static function gameParametersNameProvider():array
+        {
+            return [["createdAt"],["status"],["playersCount"],["startedAt"],["endedAt"],["rounds"],["isFinished"]];
+        }
+        #[DataProvider('gameParametersNameProvider')]
+        public function testGamesListFilteredByNullFilterReturnsBadRequest(string $gameParameterName): void
+        {
+            $this->client->request('GET','/api/games?'.$gameParameterName."=");
+            $this->assertResponseStatusCodeSame(400, "Parameter ".$gameParameterName." null must return 400 Bad Request, ".$this->client->getResponse()->getStatusCode()." returned");
+        }
+
+        // playersCount
+        public function testGamesListFilteredByPlayersCountReturnsFilteredResults():void
+        {
+            $this->client->request('GET','/api/games?playersCount=4');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            foreach($responseData as $data){
+                $this->assertSame(4, $data['playersCount']);
+            }
+        }
+
+        public function testGamesListFilteredByNegativePlayersCountReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?playersCount=-1');
+            $this->assertResponseStatusCodeSame(400);
+        }
+
+        // status
+        public function testGamesListFilteredByStatusReturnsFilteredResults():void
+        {
+            $this->client->request('GET','/api/games?status=created');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            foreach($responseData as $data){
+                $this->assertSame(GameStatus::Created->value, $data['status']);
+            }
+        }
+        public function testGamesListFilteredByInvalidStatusReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?status=InvalidStatus');
+            $this->assertResponseStatusCodeSame(400);
+        }
+
+        // createdAt
+        public function testGamesListFilteredByCreatedAtDayReturnsFilteredResults():void
+        {
+            $this->client->request('GET','/api/games?createdAt=2026-01-15');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            $this->assertCount(2, $responseData);
+            foreach($responseData as $data){
+                $this->assertStringStartsWith("2026-01-15", $data['createdAt']);
+            }
+        }
+        public function testGamesListFilteredByCreatedAtDateHourReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?createdAt=2026-01-15 20');
+            $this->assertResponseStatusCodeSame(400);
+        }
+        public function testGamesListFilteredByCreatedAtTimeReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?createdAt=14:30');
+            $this->assertResponseStatusCodeSame(400);
+        }
+        public function testGamesListFilteredByInvalidCreatedDateReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?createdAt=0000-00-00');
+            $this->assertResponseStatusCodeSame(400);
+        }
+
+        // startedAt
+        public function testGamesListFilteredByStartedAtDayReturnsFilteredResults():void
+        {
+            $this->client->request('GET','/api/games?startedAt=2026-01-15');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            $this->assertCount(2, $responseData);
+            foreach($responseData as $data){
+                $this->assertStringStartsWith("2026-01-15", $data['startedAt']);
+            }
+        }
+        public function testGamesListFilteredByStartedAtDateHourReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?startedAt=2026-01-15 20:05');
+            $this->assertResponseStatusCodeSame(400);
+        }
+        public function testGamesListFilteredByStartedAtTimeReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?startedAt=20:05');
+            $this->assertResponseStatusCodeSame(400);
+        }
+        public function testGamesListFilteredByInvalidStartedDateReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?startedAt=0000-00-00');
+            $this->assertResponseStatusCodeSame(400);
+        }
+
+        // endedAt
+        public function testGamesListFilteredByEndedAtDayReturnsFilteredResults():void
+        {
+            $this->client->request('GET','/api/games?endedAt=2027-01-01');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            $this->assertCount(1, $responseData);
+            foreach($responseData as $data){
+                $this->assertStringStartsWith("2027-01-01", $data['endedAt']);
+            }
+        }
+        public function testGamesListFilteredByEndedAtDateHourReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?endedAt=2026-01-16 00:25');
+            $this->assertResponseStatusCodeSame(400);
+        }
+        public function testGamesListFilteredByEndedAtTimeReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?endedAt=00:15');
+            $this->assertResponseStatusCodeSame(400);
+        }
+        public function testGamesListFilteredByInvalidEndedDateReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?endedAt=0000-00-00');
+            $this->assertResponseStatusCodeSame(400);
+        }
+
+        // rounds
+        public function testGamesListFilteredByroundsReturnsFilteredResults():void
+        {
+            $this->client->request('GET','/api/games?rounds=0');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            foreach($responseData as $data){
+                $this->assertSame(0, $data['rounds']);
+            }
+        }
+
+        public function testGamesListFilteredByNegativeRoundsReturnsBadRequest():void
+        {
+            $this->client->request('GET','/api/games?rounds=-1');
+            $this->assertResponseStatusCodeSame(400);
+        }
+
+        // finished
+        public function testGamesListFilteredByIsFinishedTrueReturnsFilteredResults():void
+        {
+            $this->client->request('GET','/api/games?isFinished=true');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            foreach($responseData as $data){
+                $this->assertTrue($data['finished']);
+            }
+        }
+        public function testGamesListFilteredByIsFinishedFalseReturnsFilteredResults():void
+        {
+            $this->client->request('GET','/api/games?isFinished=false');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            foreach($responseData as $data){
+                $this->assertFalse($data['finished']);
+            }
+        }
+        public function testGamesListFilteredByIsFinishedInvalidReturnsBadRequest():void
+        {
+            $this->client->request('GET', '/api/games?isFinished=InvalidValue');
+            $this->assertResponseStatusCodeSame(400);
+        }
+        
+        public function testGamesListFilteredByMultipleFiltersReturnsFilteredResults():void
+        {
+            $this->client->request('GET', '/api/games?status=created&rounds=0');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            $this->assertCount(2, $responseData);
+            foreach($responseData as $data){
+                $this->assertSame(GameStatus::Created->value, $data['status']);
+                $this->assertSame(0, $data['rounds']);
+            }
+        }
+
+        public function testGamesListFilteredByUnknownParameterIgnoreParameterAndReturnsSuccess():void
+        {
+            $this->client->request('GET', '/api/games?invalidParameter=value');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            $this->assertCount(count(GameFixtures::LIST), $responseData);
+        }
+
+        public function testGamesListFilteredByParameterAndUnknownParameterIgnoreUnknownParameterReturnsFilteredResult():void
+        {
+            $this->client->request('GET', '/api/games?status=created&invalidParameter=value');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            $this->assertCount(2, $responseData);
+            foreach($responseData as $data){
+                $this->assertSame(GameStatus::Created->value, $data['status']);
+            }
+        }
+
+
+    // =========================================
+    // Test /api/games/{id} endpoint
+    // =========================================
+    
+    public function testGamesShowReturnsFilteredResult():void
+    {
+        $repository = static::getContainer()->get(GameRepository::class);
+        $games = $repository->findAll();
+        $this->assertNotEmpty($games);
+        $game = $games[0];
+
+        $this->client->request('GET', '/api/games/'.$game->getId());
+        
+        $this->assertResponseIsSuccessful();
+        $this->assertResponseHeaderSame('Content-Type', 'application/json');
+
+        $responseData = json_decode($this->client->getResponse()->getContent(), true);
+        $this->assertSame($game->getId(), $responseData['id']);
+        $this->assertSame($game->getStatus()->value, $responseData['status']);
+        $this->assertSame($game->getPlayersCount(), $responseData['playersCount']);
+        $this->assertSame($game->getCreatedAt()?->format('c'), $responseData['createdAt']);
+        $this->assertSame($game->getStartedAt()?->format('c'), $responseData['startedAt']);
+        $this->assertSame($game->getEndedAt()?->format('c'), $responseData['endedAt']);
+        $this->assertSame($game->getRounds(), $responseData['rounds']);
+    }
+
+    public function testGamesShowReturnsNotFoundOnNonExistantId():void{
+        $this->client->request('GET','/api/games/999999999');
+        $this->assertResponseStatusCodeSame(404);
+    }
+
+    public function testGameShowReturnsNotFoundOnNonNumericalId():void
+    {
+        $this->client->request('GET','/api/games/abc');
+        $this->assertResponseStatusCodeSame(404);
+    }
+
+    public function testGameShowReturnsNotFoundOnNegativeId():void
+    {
+        $this->client->request('GET','/api/games/-1');
+        $this->assertResponseStatusCodeSame(404);
+    }
+
+    public function testGameShowRedirectsOnEmptyId():void
+    {
+        $this->client->request('GET','/api/games/');
+        $this->assertResponseStatusCodeSame(301);
+    }
+
+}

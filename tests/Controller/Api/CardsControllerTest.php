@@ -161,17 +161,11 @@ class CardsControllerTest extends WebTestCase
             $this->assertEmpty($responseData);
         }
 
-        public function testCardsListFilteredByItemTypeReturnsAllCardsOnEmptyValue():void
+        public function testCardsListFilteredByItemTypeEmptyReturnsBadRequest():void
         {
             $client = static::createClient();
             $client->request('GET','/api/cards?itemType=');
-
-            $responseData = json_decode($client->getResponse()->getContent(), true);
-            $this->assertResponseIsSuccessful();
-            $this->assertIsArray($responseData);
-            $this->assertNotEmpty($responseData);
-
-            $this->assertSame(count(CardFixtures::CARD_DATA), count($responseData));
+            $this->assertResponseStatusCodeSame(400);
         }
 
         

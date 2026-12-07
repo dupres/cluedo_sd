@@ -40,7 +40,7 @@ class CharactersControllerTest extends WebTestCase
             $allowedItemTypes[] = $case->value;
         }
         foreach($responseData as $data){
-            $this->assertEqualsCanonicalizing(['id','name','favoriteItemType'], array_keys($data));
+            $this->assertEqualsCanonicalizing(['id','name','favoriteItemType','participations'], array_keys($data));
             $this->assertContains($data['favoriteItemType'], $allowedItemTypes);
         }
     }
@@ -64,12 +64,10 @@ class CharactersControllerTest extends WebTestCase
     }
 
 
-    public function testCharactersListReturnsAllCharactersOnEmptyName(): void
+    public function testCharactersListFilteredByCharactersOnEmptyNameReturnsBadRequest(): void
     {
         $this->client->request('GET','/api/characters?name=');
-        $responseData = json_decode($this->client->getResponse()->getContent(), true);
-        $this->assertIsArray($responseData);
-        $this->assertSame(count($responseData), count(CharacterFixtures::CHARACTER_DATA));
+        $this->assertResponseStatusCodeSame(400);
     }
 
     public function testCharactersListReturnsEmptyArrayOnInvalidName():void
@@ -107,15 +105,10 @@ class CharactersControllerTest extends WebTestCase
         }
     }
 
-    public function testCharactersListFilterByEmptyToolReturnsAllCharacters():void
+    public function testCharactersListFilterByEmptyToolReturnsBadRequest():void
     {
         $this->client->request('GET','/api/characters?favoriteItemType=');
-        $responseData = json_decode($this->client->getResponse()->getContent(), true);
-
-        $this->assertResponseIsSuccessful();
-        $this->assertIsArray($responseData);
-        $this->assertNotEmpty($responseData);
-        $this->assertCount(count(CharacterFixtures::CHARACTER_DATA), $responseData);
+        $this->assertResponseStatusCodeSame(400);
     }
 
     public function testCharactersListReturnsEmptyArrayOnInvalidFavoriteItemType():void
