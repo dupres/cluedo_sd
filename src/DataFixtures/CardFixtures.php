@@ -39,7 +39,7 @@ class CardFixtures extends Fixture
             $card->setItemEffect($data['itemEffect']);
             $card->setItemType($data['itemType']);
             $card->setSubtitle($data['subtitle']);
-
+            $this->addReference($data['fixture_ref'], $card);
             $manager->persist($card);
         }
         $manager->flush();

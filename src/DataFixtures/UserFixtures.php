@@ -17,6 +17,11 @@ class UserFixtures extends Fixture
         ['fixture_ref'=>'user_5', 'username'=>'andré%legaz1','language'=>Language::French,'password'=>'mustNotShow','email'=>'mustNotShow5@mail.fr'], // Username with % symbol
         ['fixture_ref'=>'user_6', 'username'=>'jérémy\'spoutz','language'=>Language::French,'password'=>'mustNotShow','email'=>'mustNotShow6@mail.fr'], // Username with ' symbol
         ['fixture_ref'=>'user_7', 'username'=>'simon_bellevue','language'=>Language::French,'password'=>'mustNotShow','email'=>'mustNotShow7@mail.fr'], // Username with _ symbol
+
+        ['fixture_ref'=>'bot_1', 'username'=>'bot1','language'=>Language::French,'password'=>'mustNotShow','email'=>'bot1@mail.fr'], // Bot user for participations
+        ['fixture_ref'=>'bot_2', 'username'=>'bot2','language'=>Language::French,'password'=>'mustNotShow','email'=>'bot2@mail.fr'], // Bot user for participations
+        ['fixture_ref'=>'bot_3', 'username'=>'bot3','language'=>Language::French,'password'=>'mustNotShow','email'=>'bot3@mail.fr'], // Bot user for participations
+        ['fixture_ref'=>'bot_4', 'username'=>'bot4','language'=>Language::French,'password'=>'mustNotShow','email'=>'bot4@mail.fr'], // Bot user for participations
     ];
 
     public function load(ObjectManager $manager):void
@@ -27,6 +32,7 @@ class UserFixtures extends Fixture
             $user->setLanguage($data['language']);
             $user->setPassword($data['password']);
             $user->setEmail($data['email']);
+            $this->addReference($data['fixture_ref'], $user);
             $manager->persist($user);
         }
         $manager->flush();

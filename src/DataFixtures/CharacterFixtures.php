@@ -10,12 +10,12 @@ use App\Enum\ItemType;
 class CharacterFixtures extends Fixture
 {
     public const CHARACTER_DATA = [
-        ['fixture_ref'=>'char_1', 'name'=>'Scooby Doo', 'favoriteItemType'=>ItemType::Food],
-        ['fixture_ref'=>'char_2', 'name'=>'Sammy Rogers', 'favoriteItemType'=>ItemType::Food],
-        ['fixture_ref'=>'char_3', 'name'=>'Vera Dinkley', 'favoriteItemType'=>ItemType::Tool],
-        ['fixture_ref'=>'char_4', 'name'=>'Fred Jones', 'favoriteItemType'=>ItemType::Trap],
-        ['fixture_ref'=>'char_5', 'name'=>'Scrappy Doo', 'favoriteItemType'=>ItemType::Food],
-        ['fixture_ref'=>'char_6', 'name'=>'Da%phné \'Blake', 'favoriteItemType'=>ItemType::Food],
+        ['fixture_ref'=>'character_1', 'name'=>'Scooby Doo', 'favoriteItemType'=>ItemType::Food],
+        ['fixture_ref'=>'character_2', 'name'=>'Sammy Rogers', 'favoriteItemType'=>ItemType::Food],
+        ['fixture_ref'=>'character_3', 'name'=>'Vera Dinkley', 'favoriteItemType'=>ItemType::Tool],
+        ['fixture_ref'=>'character_4', 'name'=>'Fred Jones', 'favoriteItemType'=>ItemType::Trap],
+        ['fixture_ref'=>'character_5', 'name'=>'Scrappy Doo', 'favoriteItemType'=>ItemType::Food],
+        ['fixture_ref'=>'character_6', 'name'=>'Da%phné \'Blake', 'favoriteItemType'=>ItemType::Food],
     ];
     
     public function load(ObjectManager $manager): void
@@ -24,6 +24,7 @@ class CharacterFixtures extends Fixture
             $character = new Character();
             $character->setName($data['name']);
             $character->setFavoriteItemType($data['favoriteItemType']);
+            $this->addReference($data['fixture_ref'], $character);
             $manager->persist($character);
         }
         $manager->flush();

@@ -44,6 +44,7 @@ class GameFixtures extends Fixture
                     $game->end();
                 }
 
+                $this->addReference($data['fixture_ref'], $game);
                 $manager->persist($game);
             }
 

@@ -6,6 +6,7 @@ use App\Repository\ParticipationRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups as Groups;
 
 #[ORM\Entity(repositoryClass: ParticipationRepository::class)]
 class Participation
@@ -13,36 +14,47 @@ class Participation
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['participation:read'])]
     private ?int $id = null;
 
     #[ORM\Column]
+    #[Groups(['participation:read'])]
     private ?bool $isBot = null;
 
     #[ORM\Column]
+    #[Groups(['participation:read'])]
     private ?int $playOrder = null;
 
     #[ORM\Column]
+    #[Groups(['participation:read'])]
     private ?bool $hasWon = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['participation:read'])]
     private ?int $eliminatedRound = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['participation:read'])]
     private ?int $cardsAcquired = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['participation:read'])]
     private ?int $hypothesesCount = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['participation:read'])]
     private ?int $cardsShown = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['participation:read'])]
     private ?int $cardsViewed = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['participation:read'])]
     private ?int $distanceWalked = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['participation:read'])]
     private ?int $destinationsReached = null;
 
     #[ORM\ManyToOne(inversedBy: 'participations')]
