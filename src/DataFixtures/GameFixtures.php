@@ -14,15 +14,15 @@ class GameFixtures extends Fixture
 {
     public const LIST = [
         // Created, not started yet: startedAt and endedAt stay null
-        ['playersCount' => 4, 'rounds' => 0, 'gameStatus' => GameStatus::Created, 'createdAt' => '2026-01-10 18:00:00', 'startedAt' => null, 'endedAt' => null],
+        ['fixture_ref'=>'game_1', 'playersCount' => 4, 'rounds' => 0, 'gameStatus' => GameStatus::Created, 'createdAt' => '2026-01-10 18:00:00', 'startedAt' => null, 'endedAt' => null],
         // Second created game, same status, to test a filter returning several results
-        ['playersCount' => 2, 'rounds' => 0, 'gameStatus' => GameStatus::Created, 'createdAt' => '2026-02-03 14:30:00', 'startedAt' => null, 'endedAt' => null],
+        ['fixture_ref'=>'game_2', 'playersCount' => 2, 'rounds' => 0, 'gameStatus' => GameStatus::Created, 'createdAt' => '2026-02-03 14:30:00', 'startedAt' => null, 'endedAt' => null],
         // In progress: started, no end date
-        ['playersCount' => 3, 'rounds' => 3, 'gameStatus' => GameStatus::Started, 'createdAt' => '2026-01-15 20:00:00', 'startedAt' => '2026-01-15 20:05:00', 'endedAt' => null],
+        ['fixture_ref'=>'game_3', 'playersCount' => 3, 'rounds' => 3, 'gameStatus' => GameStatus::Started, 'createdAt' => '2026-01-15 20:00:00', 'startedAt' => '2026-01-15 20:05:00', 'endedAt' => null],
         // Ended, created the same day as the previous one, just before midnight, and ending after midnight
-        ['playersCount' => 5, 'rounds' => 12, 'gameStatus' => GameStatus::Ended, 'createdAt' => '2026-01-15 23:30:00', 'startedAt' => '2026-01-15 23:40:00', 'endedAt' => '2026-01-16 00:25:00'],
+        ['fixture_ref'=>'game_4', 'playersCount' => 5, 'rounds' => 12, 'gameStatus' => GameStatus::Ended, 'createdAt' => '2026-01-15 23:30:00', 'startedAt' => '2026-01-15 23:40:00', 'endedAt' => '2026-01-16 00:25:00'],
         // Ended across the year change
-        ['playersCount' => 4, 'rounds' => 15, 'gameStatus' => GameStatus::Ended, 'createdAt' => '2026-12-31 22:00:00', 'startedAt' => '2026-12-31 22:10:00', 'endedAt' => '2027-01-01 00:15:00'],
+        ['fixture_ref'=>'game_5', 'playersCount' => 4, 'rounds' => 15, 'gameStatus' => GameStatus::Ended, 'createdAt' => '2026-12-31 22:00:00', 'startedAt' => '2026-12-31 22:10:00', 'endedAt' => '2027-01-01 00:15:00'],
     ];
 
     public function load(ObjectManager $manager): void
