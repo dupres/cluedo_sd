@@ -57,6 +57,7 @@ class Game
         $this->participations = new ArrayCollection();
         $this->status = GameStatus::Created;
         $this->createdAt = Clock::get()->now();
+        $this->rounds = 0;
     }
 
     public function getId(): ?int
@@ -94,7 +95,6 @@ class Game
             throw new LogicException("Unable to start game : game was already started");
 
         $this->status = GameStatus::Started;
-        $this->rounds = 0;
         $this->startedAt = Clock::get()->now();
     }
 

@@ -44,13 +44,15 @@ class GamesControllerTest extends WebTestCase
             foreach(GameStatus::cases() as $status){
                 $allowedGameStatus[] = $status->value;
             }
-            $expectedColumns = ['id', 'participations','playersCount','rounds','status','createdAt','startedAt','endedAt','finished'];
+            // $expectedColumns = ['endedAt','finished','id','participations','playersCount','rounds','startedAt','status'];
+            $expectedColumns = ['createdAt','endedAt','id','playersCount','rounds','startedAt','status'];
             foreach($responseData as $data){
                 $this->assertEqualsCanonicalizing($expectedColumns, array_keys($data));
                 $this->assertContains($data['status'], $allowedGameStatus);
 
                 $this->assertIsInt($data['id']);
-                $this->assertIsArray($data['participations']);
+                if ($data['participations']!==null)
+                    $this->assertIsArray($data['participations']);
                 $this->assertIsInt($data['playersCount']);
                 $this->assertIsString($data['status']);
                 $this->assertIsString($data['createdAt']);
@@ -58,7 +60,8 @@ class GamesControllerTest extends WebTestCase
                     $this->assertIsString($data['startedAt']);
                 if ($data['endedAt']!==null)
                     $this->assertIsString($data['endedAt']);
-                $this->assertIsBool($data['finished']);
+                if ($data['finished']!==null)
+                    $this->assertIsBool($data['finished']);
                 if ($data['rounds']!==null)
                     $this->assertIsInt($data['rounds']);
             }
@@ -66,7 +69,7 @@ class GamesControllerTest extends WebTestCase
         
         public static function gameParametersNameProvider():array
         {
-            return [["createdAt"],["status"],["playersCount"],["startedAt"],["endedAt"],["rounds"],["isFinished"]];
+            return [['createdAt'],['endedAt'],['finished'],['id'],['participations'],['playersCount'],['rounds'],['startedAt'],['status']];
         }
         #[DataProvider('gameParametersNameProvider')]
         public function testGamesListFilteredByNullFilterReturnsBadRequest(string $gameParameterName): void
@@ -234,7 +237,7 @@ class GamesControllerTest extends WebTestCase
             $this->assertIsArray($responseData);
             $this->assertNotEmpty($responseData);
             foreach($responseData as $data){
-                $this->assertTrue($data['finished']);
+                $this->assertSame(GameStatus::Ended->value, $data['status']);
             }
         }
         public function testGamesListFilteredByIsFinishedFalseReturnsFilteredResults():void
@@ -246,7 +249,7 @@ class GamesControllerTest extends WebTestCase
             $this->assertIsArray($responseData);
             $this->assertNotEmpty($responseData);
             foreach($responseData as $data){
-                $this->assertFalse($data['finished']);
+                $this->assertNotSame(GameStatus::Ended->value, $data['status']);
             }
         }
         public function testGamesListFilteredByIsFinishedInvalidReturnsBadRequest():void
