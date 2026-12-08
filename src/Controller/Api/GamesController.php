@@ -20,7 +20,7 @@ class GamesController extends AbstractController
     public function list(GameRepository $gameRepository, #[MapQueryString(validationFailedStatusCode:Response::HTTP_BAD_REQUEST)] ?GameFilter $filters=null): JsonResponse
     {
         $games = $gameRepository->findByFilters($filters);
-        return $this->json($games);
+        return $this->json($games, 200,[], ['groups'=>'game:read']);
     }
 
     #[Route('/{id}', name:'show', methods:['GET'], requirements:['id'=>'\d+'])]

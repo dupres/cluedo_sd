@@ -11,6 +11,7 @@ use Exception;
 use LogicException;
 use App\Enum\GameStatus;
 use Symfony\Component\Clock\Clock;
+use Symfony\Component\Serializer\Attribute\Groups as Groups;
 
 #[ORM\Entity(repositoryClass: GameRepository::class)]
 class Game
@@ -18,24 +19,31 @@ class Game
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['game:read'])]
     private ?int $id = null;
 
     #[ORM\Column]
+    #[Groups(['game:read'])]
     private ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(length: 50, enumType: GameStatus::class)]
+    #[Groups(['game:read'])]
     private ?GameStatus $status = null;
 
     #[ORM\Column]
+    #[Groups(['game:read'])]
     private ?int $playersCount = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['game:read'])]
     private ?DateTimeImmutable $startedAt = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['game:read'])]
     private ?DateTimeImmutable $endedAt = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['game:read'])]
     private ?int $rounds = null;
 
     /**
