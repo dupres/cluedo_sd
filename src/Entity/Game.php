@@ -50,6 +50,7 @@ class Game
      * @var Collection<int, Participation>
      */
     #[ORM\OneToMany(targetEntity: Participation::class, mappedBy: 'game', orphanRemoval: true)]
+    #[Groups(['game:read'])]
     private Collection $participations;
 
     public function __construct()

@@ -45,7 +45,7 @@ class GamesControllerTest extends WebTestCase
                 $allowedGameStatus[] = $status->value;
             }
             // $expectedColumns = ['endedAt','finished','id','participations','playersCount','rounds','startedAt','status'];
-            $expectedColumns = ['createdAt','endedAt','id','playersCount','rounds','startedAt','status'];
+            $expectedColumns = ['createdAt','endedAt','id','playersCount','rounds','startedAt','status','participations'];
             foreach($responseData as $data){
                 $this->assertEqualsCanonicalizing($expectedColumns, array_keys($data));
                 $this->assertContains($data['status'], $allowedGameStatus);
@@ -298,6 +298,32 @@ class GamesControllerTest extends WebTestCase
             }
         }
 
+        // Relations
+        public function testGameListRetrieveParticipationsWithExpectedFields():void
+        {
+            $this->client->request('GET', '/api/games');
+            $responseData = json_decode($this->client->getResponse()->getContent(), true);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertIsArray($responseData);
+            $this->assertNotEmpty($responseData);
+            
+            $gamesWithParticipations = 0;
+            $expectedParticipationFields = ['id','isBot','playOrder','hasWon','eliminatedRound','cardsAcquired','hypothesesCount','cardsShown','cardsViewed','distanceWalked','destinationsReached','user'];
+            $expectedUserFields = ['id','username','language'];
+            foreach($responseData as $data){
+                if ($data['participations']!==null){
+                    $gamesWithParticipations++;
+                    foreach($data['participations'] as $participation){
+                        $this->assertEqualsCanonicalizing($expectedParticipationFields, array_keys($participation));
+                        $this->assertEqualsCanonicalizing($expectedUserFields, array_keys($participation['user']));
+                    }
+                    
+                }
+            }
+            $this->assertGreaterThan(0, $gamesWithParticipations, 'No game found with participation !');
+        }
+
 
     // =========================================
     // Test /api/games/{id} endpoint
@@ -346,6 +372,39 @@ class GamesControllerTest extends WebTestCase
     {
         $this->client->request('GET','/api/games/');
         $this->assertResponseStatusCodeSame(301);
+    }
+
+    public function testGameShowRetrieveParticipationsWithExpectedFields():void
+    {
+        $repository = static::getContainer()->get(GameRepository::class);
+        $games = $repository->findAll();
+        $this->assertNotEmpty($games);
+        // Acquiring a game with participations
+        $game = null;
+        foreach($games as $onegame){
+            if (!empty($onegame->getParticipations())){
+                $game = $onegame;
+                break;
+            }
+        }
+        $this->assertNotNull($game);
+
+        $this->client->request('GET', '/api/games/'.$game->getId());
+        
+        $this->assertResponseIsSuccessful();
+        $this->assertResponseHeaderSame('Content-Type', 'application/json');
+
+        $responseData = json_decode($this->client->getResponse()->getContent(), true);
+        // User : id, username, language
+        // Participation
+        $this->assertNotNull($responseData['participations']);
+        // Asserting available User fields
+        $expectedParticipationFields = ['id','isBot','playOrder','hasWon','eliminatedRound','cardsAcquired','hypothesesCount','cardsShown','cardsViewed','distanceWalked','destinationsReached','user'];
+        $expectedUserFields = ['id','username','language'];
+        foreach($responseData['participations'] as $participation){
+            $this->assertEqualsCanonicalizing($expectedParticipationFields, array_keys($participation));
+            $this->assertEqualsCanonicalizing($expectedUserFields, array_keys($participation['user']));
+        }
     }
 
 }

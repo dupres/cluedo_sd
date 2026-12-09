@@ -14,51 +14,52 @@ class Participation
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?int $id = null;
 
     #[ORM\Column]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?bool $isBot = null;
 
     #[ORM\Column]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?int $playOrder = null;
 
     #[ORM\Column]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?bool $hasWon = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?int $eliminatedRound = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?int $cardsAcquired = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?int $hypothesesCount = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?int $cardsShown = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?int $cardsViewed = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?int $distanceWalked = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['participation:read'])]
+    #[Groups(['participation:read', 'game:read'])]
     private ?int $destinationsReached = null;
 
     #[ORM\ManyToOne(inversedBy: 'participations')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['game:read'])]
     private ?User $user = null;
 
     #[ORM\ManyToOne(inversedBy: 'participations')]

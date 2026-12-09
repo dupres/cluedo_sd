@@ -23,17 +23,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'game:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 180, unique: true)]
     #[Assert\NotBlank(message: 'Merci de saisir un nom d\'utilisateur.')]
     #[Assert\Length(min: 2, max: 50, minMessage: 'Le nom d\'utilisateur doit contenir au moins {{ limit }} caractères.', maxMessage: 'Le nom d\'utilisateur ne peut pas dépasser {{ limit }} caractères.')]
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'game:read'])]
     private ?string $username = null;
 
     #[ORM\Column(length:50)]
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'game:read'])]
     private ?Language $language = null;
 
     #[ORM\Column(length: 180)]
