@@ -17,15 +17,15 @@ class Card
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['card:read'])]
+    #[Groups(['card:read','game:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
-    #[Groups(['card:read'])]
+    #[Groups(['card:read','game:read'])]
     private ?string $name = null;
 
     #[ORM\Column(length: 50, enumType: CardType::class)]
-    #[Groups(['card:read'])]
+    #[Groups(['card:read','game:read'])]
     private ?CardType $type = null;
 
     #[ORM\Column(length: 180, nullable: true)]

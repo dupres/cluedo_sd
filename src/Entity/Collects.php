@@ -12,11 +12,11 @@ class Collects
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['collects:read'])]
+    #[Groups(['collects:read','game:read'])]
     private ?int $id = null;
 
     #[ORM\Column]
-    #[Groups(['collects:read'])]
+    #[Groups(['collects:read','game:read'])]
     private ?int $acquisitionRound = null;
 
     #[ORM\ManyToOne(inversedBy: 'collects')]
@@ -25,6 +25,7 @@ class Collects
 
     #[ORM\ManyToOne(inversedBy: 'collects')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['game:read'])]
     private ?Card $card = null;
 
     public function getId(): ?int

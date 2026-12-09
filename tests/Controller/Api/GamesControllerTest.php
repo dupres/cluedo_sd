@@ -309,9 +309,12 @@ class GamesControllerTest extends WebTestCase
             $this->assertNotEmpty($responseData);
             
             $gamesWithParticipations = 0;
-            $expectedParticipationFields = ['id','isBot','playOrder','hasWon','eliminatedRound','cardsAcquired','hypothesesCount','cardsShown','cardsViewed','distanceWalked','destinationsReached','user','userCharacter'];
+            $collectedCards = 0;
+            $expectedParticipationFields = ['id','isBot','playOrder','hasWon','eliminatedRound','cardsAcquired','hypothesesCount','cardsShown','cardsViewed','distanceWalked','destinationsReached','user','userCharacter','collects'];
             $expectedUserFields = ['id','username','language'];
             $expectedCharacterFields = ['id','name','favoriteItemType'];
+            $expectedCollectsFields = ['id','card','acquisitionRound'];
+            $expectedCardFields = ['id','name','type'];
             foreach($responseData as $data){
                 if ($data['participations']!==null){
                     $gamesWithParticipations++;
@@ -319,10 +322,21 @@ class GamesControllerTest extends WebTestCase
                         $this->assertEqualsCanonicalizing($expectedParticipationFields, array_keys($participation));
                         $this->assertEqualsCanonicalizing($expectedUserFields, array_keys($participation['user']));
                         $this->assertEqualsCanonicalizing($expectedCharacterFields, array_keys($participation['userCharacter']));
+
+                        $this->assertIsArray($participation['collects']);
+                        if (!empty($participation['collects'])){
+                            foreach($participation['collects'] as $cardCollection){
+                                $this->assertEqualsCanonicalizing($expectedCollectsFields, array_keys($cardCollection));
+                                $this->assertEqualsCanonicalizing($expectedCardFields, array_keys($cardCollection['card']));
+                                $collectedCards++;
+                            }
+                        }
+                        
                     }
                 }
             }
             $this->assertGreaterThan(0, $gamesWithParticipations, 'No game found with participation !');
+            $this->assertGreaterThan(0, $collectedCards, 'No one has collected any cards in test !');
         }
 
     // =========================================
@@ -399,13 +413,26 @@ class GamesControllerTest extends WebTestCase
         // Participation
         $this->assertNotNull($responseData['participations']);
         // Asserting available User fields
-        $expectedParticipationFields = ['id','isBot','playOrder','hasWon','eliminatedRound','cardsAcquired','hypothesesCount','cardsShown','cardsViewed','distanceWalked','destinationsReached','user','userCharacter'];
+
+        $collectedCards = 0;
+        $expectedParticipationFields = ['id','isBot','playOrder','hasWon','eliminatedRound','cardsAcquired','hypothesesCount','cardsShown','cardsViewed','distanceWalked','destinationsReached','user','userCharacter','collects'];
         $expectedUserFields = ['id','username','language'];
         $expectedCharacterFields = ['id','name','favoriteItemType'];
+        $expectedCollectsFields = ['id','card','acquisitionRound'];
+        $expectedCardFields = ['id','name','type'];
         foreach($responseData['participations'] as $participation){
             $this->assertEqualsCanonicalizing($expectedParticipationFields, array_keys($participation));
             $this->assertEqualsCanonicalizing($expectedUserFields, array_keys($participation['user']));
             $this->assertEqualsCanonicalizing($expectedCharacterFields, array_keys($participation['userCharacter']));
+            
+            $this->assertIsArray($participation['collects']);
+            if (!empty($participation['collects'])){
+                foreach($participation['collects'] as $cardCollection){
+                    $this->assertEqualsCanonicalizing($expectedCollectsFields, array_keys($cardCollection));
+                    $this->assertEqualsCanonicalizing($expectedCardFields, array_keys($cardCollection['card']));
+                    $collectedCards++;
+                }
+            }
         }
     }
 
