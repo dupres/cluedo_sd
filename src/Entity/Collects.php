@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\CollectsRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups as Groups;
 
 #[ORM\Entity(repositoryClass: CollectsRepository::class)]
 class Collects
@@ -11,9 +12,11 @@ class Collects
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['collects:read'])]
     private ?int $id = null;
 
     #[ORM\Column]
+    #[Groups(['collects:read'])]
     private ?int $acquisitionRound = null;
 
     #[ORM\ManyToOne(inversedBy: 'collects')]
