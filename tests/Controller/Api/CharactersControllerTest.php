@@ -40,7 +40,7 @@ class CharactersControllerTest extends WebTestCase
             $allowedItemTypes[] = $case->value;
         }
         foreach($responseData as $data){
-            $this->assertEqualsCanonicalizing(['id','name','favoriteItemType','participations'], array_keys($data));
+            $this->assertEqualsCanonicalizing(['id','name','favoriteItemType'], array_keys($data));
             $this->assertContains($data['favoriteItemType'], $allowedItemTypes);
         }
     }

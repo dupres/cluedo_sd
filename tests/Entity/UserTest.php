@@ -6,6 +6,7 @@ namespace App\Tests\Entity;
 
 use PHPUnit\Framework\TestCase;
 use App\Entity\User;
+use App\Enum\Language;
 
 final class UserTest extends TestCase
 {
@@ -38,7 +39,6 @@ final class UserTest extends TestCase
     public function testBaseLanguageIsFrench(): void
     {
         $user = new User();
-
-        $this->assertSame('fr', $user->getLanguage());
+        $this->assertSame(Language::French, $user->getLanguage());
     }
 }

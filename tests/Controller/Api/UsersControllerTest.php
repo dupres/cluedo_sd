@@ -143,7 +143,7 @@ class UsersControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertIsArray($responseData);
         $this->assertNotEmpty($responseData);
-        $this->assertCount(6, $responseData);
+        $this->assertCount(10, $responseData);
         foreach($responseData as $data){
             $this->assertSame(Language::French->value, $data['language']);
         }

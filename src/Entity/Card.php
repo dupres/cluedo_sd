@@ -9,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 use App\Enum\CardType;
 use App\Enum\ItemType;
 use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Serializer\Attribute\Groups as Groups;
 
 #[ORM\Entity(repositoryClass: CardRepository::class)]
 class Card
@@ -16,21 +17,27 @@ class Card
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['card:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
+    #[Groups(['card:read'])]
     private ?string $name = null;
 
     #[ORM\Column(length: 50, enumType: CardType::class)]
+    #[Groups(['card:read'])]
     private ?CardType $type = null;
 
     #[ORM\Column(length: 180, nullable: true)]
+    #[Groups(['card:read'])]
     private ?string $itemEffect = null;
 
     #[ORM\Column(length: 50, nullable: true, enumType: ItemType::class)]
+    #[Groups(['card:read'])]
     private ?ItemType $itemType = null;
 
     #[ORM\Column(length: 50, nullable: true)]
+    #[Groups(['card:read'])]
     private ?string $subtitle = null;
 
     /**

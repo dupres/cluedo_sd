@@ -20,7 +20,7 @@ class CharactersController extends AbstractController
     public function list(CharacterRepository $characterRepository, #[MapQueryString(validationFailedStatusCode:Response::HTTP_BAD_REQUEST)] ?CharacterFilter $filters=null): JsonResponse
     {
         $characters = $characterRepository->findByFilters($filters);
-        return $this->json($characters);
+        return $this->json($characters, 200, [], ['groups'=>'character:read']);
     }
 
     #[Route('/{id}', name:'show', methods:['GET'], requirements:['id'=>'\d+'])]
@@ -30,6 +30,6 @@ class CharactersController extends AbstractController
         if (!$character){
             return $this->json(['error'=>'Character not found'], 404);
         }
-        return $this->json($character);
+        return $this->json($character, 200, [], ['groups'=>'character:read']);
     }
 }

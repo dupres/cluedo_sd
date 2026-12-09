@@ -30,6 +30,6 @@ class GamesController extends AbstractController
         if (!$game){
             return $this->json(['error'=>'Game not found'], 404);
         }
-        return $this->json($game);
+        return $this->json($game, 200,[], ['groups'=>'game:read']);
     }
 }

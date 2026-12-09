@@ -24,7 +24,6 @@ final class GameTest extends TestCase{
         $game = new Game();
 
         $this->assertNotNull($game->getCreatedAt());
-        dump($game->getCreatedAt());
         $this->assertInstanceOf(DateTimeImmutable::class, $game->getCreatedAt());
         $this->assertSame(GameStatus::Created, $game->getStatus());
         $this->assertNull($game->getStartedAt());

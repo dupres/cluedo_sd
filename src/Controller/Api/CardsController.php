@@ -21,7 +21,7 @@ class CardsController extends AbstractController
     public function list(CardRepository $cardRepository, #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] ?CardFilter $filters=null): JsonResponse
     {
         $cards = $cardRepository->findByFilters($filters);
-        return $this->json($cards);
+        return $this->json($cards, 200, [], ['groups'=>['card:read']]);
     }
 
     #[Route('/{id}', name: 'show', methods: ['GET'], requirements: ['id'=>'\d+'])]
@@ -31,7 +31,7 @@ class CardsController extends AbstractController
         if (!$card) {
             return $this->json(['error' => 'Card not found'], 404);
         }
-        return $this->json($card);
+        return $this->json($card, 200, [], ['groups'=>['card:read']]);
     }
 
     #[Route('/types', name:'types', methods: ['GET'])]
