@@ -309,21 +309,21 @@ class GamesControllerTest extends WebTestCase
             $this->assertNotEmpty($responseData);
             
             $gamesWithParticipations = 0;
-            $expectedParticipationFields = ['id','isBot','playOrder','hasWon','eliminatedRound','cardsAcquired','hypothesesCount','cardsShown','cardsViewed','distanceWalked','destinationsReached','user'];
+            $expectedParticipationFields = ['id','isBot','playOrder','hasWon','eliminatedRound','cardsAcquired','hypothesesCount','cardsShown','cardsViewed','distanceWalked','destinationsReached','user','userCharacter'];
             $expectedUserFields = ['id','username','language'];
+            $expectedCharacterFields = ['id','name','favoriteItemType'];
             foreach($responseData as $data){
                 if ($data['participations']!==null){
                     $gamesWithParticipations++;
                     foreach($data['participations'] as $participation){
                         $this->assertEqualsCanonicalizing($expectedParticipationFields, array_keys($participation));
                         $this->assertEqualsCanonicalizing($expectedUserFields, array_keys($participation['user']));
+                        $this->assertEqualsCanonicalizing($expectedCharacterFields, array_keys($participation['userCharacter']));
                     }
-                    
                 }
             }
             $this->assertGreaterThan(0, $gamesWithParticipations, 'No game found with participation !');
         }
-
 
     // =========================================
     // Test /api/games/{id} endpoint
@@ -399,11 +399,13 @@ class GamesControllerTest extends WebTestCase
         // Participation
         $this->assertNotNull($responseData['participations']);
         // Asserting available User fields
-        $expectedParticipationFields = ['id','isBot','playOrder','hasWon','eliminatedRound','cardsAcquired','hypothesesCount','cardsShown','cardsViewed','distanceWalked','destinationsReached','user'];
+        $expectedParticipationFields = ['id','isBot','playOrder','hasWon','eliminatedRound','cardsAcquired','hypothesesCount','cardsShown','cardsViewed','distanceWalked','destinationsReached','user','userCharacter'];
         $expectedUserFields = ['id','username','language'];
+        $expectedCharacterFields = ['id','name','favoriteItemType'];
         foreach($responseData['participations'] as $participation){
             $this->assertEqualsCanonicalizing($expectedParticipationFields, array_keys($participation));
             $this->assertEqualsCanonicalizing($expectedUserFields, array_keys($participation['user']));
+            $this->assertEqualsCanonicalizing($expectedCharacterFields, array_keys($participation['userCharacter']));
         }
     }
 

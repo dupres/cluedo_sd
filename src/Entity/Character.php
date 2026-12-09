@@ -16,15 +16,15 @@ class Character
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['character:read'])]
+    #[Groups(['character:read', 'game:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
-    #[Groups(['character:read'])]
+    #[Groups(['character:read', 'game:read'])]
     private ?string $name = null;
 
     #[ORM\Column(length: 50, nullable: true, enumType: ItemType::class)]
-    #[Groups(['character:read'])]
+    #[Groups(['character:read', 'game:read'])]
     private ?ItemType $favoriteItemType = null;
 
     /**
