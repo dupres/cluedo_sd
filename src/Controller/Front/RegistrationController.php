@@ -49,6 +49,8 @@ class RegistrationController extends AbstractController
                 ?? $this->redirectToRoute('app_profile');
         }
 
+        
+
         return $this->render('registration/register.html.twig', [
             'form' => $form,
         ]);
