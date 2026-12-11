@@ -17,7 +17,7 @@
                     <select form='cards_table_filters' id="type" name="type" class="form-control">
                         <option value=''></option>
                         {% for card_type in card_types %}
-                            <option value='{{card_type}}' {% if (card_type==filters.type) %}selected{% endif %}>{{card_type}}</option>
+                            <option value='{{card_type}}' {% if (card_type==filters.type) %}selected{% endif %}>{{card_type|capitalize}}</option>
                         {% endfor %}
                     </select>
                 </th>
@@ -36,7 +36,7 @@
             {% for card in cards %}
                 <tr>
                     <td>{{ card.name }}</td>
-                    <td>{{ card.type }}</td>
+                    <td>{{ card.type.value|capitalize }}</td>
                     <td>
                         {% if (card.itemEffect is not empty) %}
                             {{ card.itemEffect }}
@@ -57,9 +57,7 @@
 
     <script>
         document.querySelectorAll("#cards_table_filters_tr input, #cards_table_filters_tr select").forEach(function(field, findex){
-            console.log("a");
             field.addEventListener('change', function(){
-                console.log("b");
                 document.querySelector("#cards_table_filters").requestSubmit();
             });
         });
