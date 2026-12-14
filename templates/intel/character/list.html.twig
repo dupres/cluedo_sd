@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des personnages{% endblock %}
+
+{% block body %}
+
+    <h1>Liste des personnages</h1>
+
+    {% for character in characters %}
+        <div class='container'>
+            <div class='container'>
+                {{ character.name }}
+                {{ character.favoriteItemType.value }}
+            </div>
+        </div>
+    {% endfor %}
+
+{% endblock %}

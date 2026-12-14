@@ -27,7 +27,7 @@
                     {% block navigation %}
                         <nav id='main-navbar'>
                             <ul class="nav">
-                                {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                                {% if is_granted('IS_AUTHENTICATED') %}
                                     <li class="nav-item">
                                         <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
                                     </li>
@@ -35,7 +35,10 @@
                                         <a class="nav-link" href="{{ path('app_home') }}">Accueil</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="{{ path('intel_cards') }}">Cards</a>
+                                        <a class="nav-link" href="{{ path('intel_cards') }}">Cartes</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="{{ path('intel_characters') }}">Personnages</a>
                                     </li>
                                 {% else %}
                                     <li class="nav-item">
